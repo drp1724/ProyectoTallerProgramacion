@@ -1,9 +1,12 @@
+import java.time.ZonedDateTime;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+;
 
 public class Cotizacion {
 
     private int id;
-    private LocalDateTime fechaHora;
+    private java.time.ZonedDateTime fechaHora;
 
     private double subtotal;
     private double descuento;
@@ -16,14 +19,14 @@ public class Cotizacion {
 
     private static final double IGV_TASA = 0.18;
 
-    public Cotizacion(int id, LocalDateTime fechaHora,
-                      Cliente cliente, Vehiculo vehiculo, Vendedor vendedor) {
-        this.id = id;
-        this.fechaHora = fechaHora;
-        this.cliente = cliente;
-        this.vehiculo = vehiculo;
-        this.vendedor = vendedor;
-    }
+    public Cotizacion(int id, Cliente cliente, Vehiculo vehiculo, Vendedor vendedor) {
+    this.id = id;
+    this.cliente = cliente;
+    this.vehiculo = vehiculo;
+    this.vendedor = vendedor;
+    this.fechaHora = java.time.ZonedDateTime.now(java.time.ZoneId.of("America/Lima"));
+}
+
 
     public void calcularTotal(double descuentoMonto) {
         subtotal = vehiculo.getPrecio();
@@ -46,9 +49,10 @@ public class Cotizacion {
         return id;
     }
 
-    public LocalDateTime getFechaHora() {
-        return fechaHora;
-    }
+    public java.time.ZonedDateTime getFechaHora() {
+    return fechaHora;
+}
+
 
     public double getSubtotal() {
         return subtotal;

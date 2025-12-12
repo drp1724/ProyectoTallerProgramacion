@@ -1,4 +1,3 @@
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -85,9 +84,9 @@ public class Main {
                     }
 
                     Cotizacion cot = new Cotizacion(
-                            contador++, LocalDateTime.now(),
-                            cliente, v, vendedor
-                    );
+                     contador++, cliente, v, vendedor
+                      );
+                    
 
                     cot.calcularTotal(desc);
                     FichaCotizacion ficha = cot.generarFicha();
